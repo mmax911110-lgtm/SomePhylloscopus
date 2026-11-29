@@ -312,7 +312,7 @@ class SpeciesCardList(tk.Frame):
             try:
                 path, _ = self.owner._reference_image(self._cards[index])
                 if path and self._thumbnail_loader is None:
-                    photo = self.owner._image(path, (104, 76), cover=True, radius=8, background=CARD)
+                    photo = self.owner._image(path, (104, 76))
                 elif path:
                     from pathlib import Path
                     path = Path(path)
@@ -438,6 +438,6 @@ class SpeciesCardList(tk.Frame):
 
 
 def prepare_card_tile(path):
+    """Keep the entire reference plate inside the fixed thumbnail area."""
     from .display_images import load_thumbnail
-    from .library_ui import _rounded
-    return _rounded(load_thumbnail(path, (104, 76), cover=True), 8, CARD)
+    return load_thumbnail(path, (104, 76))

@@ -5,6 +5,7 @@ recognition model and never changes a prediction. Audio is delegated to the
 application via ``on_play(scientific_name)``.
 """
 from .i18n import is_english, result_message, species_name, tr
+from .spectrogram import SpectrogramCache, draw_future
 from pathlib import Path
 from collections import OrderedDict
 import math
@@ -243,10 +244,12 @@ class LibraryWindow:
     """An independent Toplevel; ``refresh`` can display newly saved results."""
 
     def __init__(self, parent, library, app_root, on_play=None, initial_tab="species", result=None,
-                 on_use_hero=None, family=None):
+                 on_use_hero=None, family=None, spectrograms=None):
         self.library, self.app_root = library, Path(app_root).resolve()
         self.on_play = on_play
         self.on_use_hero = on_use_hero
+        self._owns_spectrograms = spectrograms is None
+        self.spectrograms = spectrograms if spectrograms is not None else SpectrogramCache(self.app_root)
         self.window = tk.Toplevel(parent)
         self.window.title(tr("某种柳莺 · 本地图鉴与档案"))
         self.window.configure(background=PAPER)
@@ -935,12 +938,12 @@ class LibraryWindow:
             for photo in self._photo_metadata:
                 if not photo.get("user") and photo.get("species_cn") == species.get("common_name"):
                     return photo["path"], tr("图鉴照片 · {0} · {1}").format(photo.get('author', ''), photo.get('license', ''))
-            path = self._resolve(species.get("image_path"))
+            path = self._resolve(species.get("plate_path")) or self._resolve(species.get("image_path"))
             if path:
                 return path, tr("图鉴插图 · 《两岸三地50种柳莺类辨识》")
             plate = art.find_plate(species.get("scientific_name"), species.get("common_name"))
             if plate:
-                return plate.get("bird_path") or plate["path"], tr("图鉴插图 · 《两岸三地50种柳莺类辨识》")
+                return plate["path"], tr("图鉴插图 · 《两岸三地50种柳莺类辨识》")
         except (OSError, ValueError, ImportError):
             pass
         path = self._resolve(species.get("representative_image"))
@@ -1054,7 +1057,7 @@ class LibraryWindow:
         if len(self._species_panels) > 3:
             self._species_panels.popitem(last=False)[1][2].destroy()
         card.pack(fill="x", padx=(1, 6), pady=(0, 12))
-        photo = self._image(path, (width, 230), cover=not bool(species.get("reference_image"))) if path else None
+        photo = self._image(path, (width, 230)) if path else None
         if photo:
             hero = self._label(card, "", image=photo, cursor="hand2")
             hero.pack(fill="x")
@@ -1131,11 +1134,11 @@ class LibraryWindow:
         if not audio or not self.on_play:
             button.configure(state="disabled", cursor="")
         self._label(audio_row, tr("本地录音") if audio else tr("该鸟种暂无本地录音"), 9, SOFT).pack(side="left", padx=12)
-        if audio:
-            first = audio[0] if isinstance(audio, list) else audio
-            if isinstance(first, dict):
-                self._label(inner, " · ".join(str(first.get(key) or "") for key in ("title", "author", "license") if first.get(key)),
-                            8, SOFT, anchor="w", wraplength=500, justify="left").pack(fill="x", pady=(6, 0))
+        first = next((clip for clip in audio if clip.get("path") and (self.app_root / clip["path"]).is_file()), None)
+        if first:
+            self._label(inner, " · ".join(str(first[key]) for key in ("title", "author", "license") if first.get(key)),
+                        8, SOFT, anchor="w", wraplength=500, justify="left").pack(fill="x", pady=(6, 0))
+            self._recording_spectrogram(inner, self.app_root / first["path"])
         sections = []
         for title, keys in (("中国分布与迁徙", ("distribution", "china_distribution", "range")),
                              ("栖息环境", ("habitat",)), ("辨识要点", ("identification", "description")),
@@ -1223,6 +1226,42 @@ class LibraryWindow:
                 self.on_play(scientific_name)
             except Exception as error:
                 messagebox.showerror(tr("鸟叫暂时无法播放"), str(error), parent=self.window)
+
+    def _recording_spectrogram(self, parent, path):
+        self._label(parent, tr("录音声谱图"), 11, GREEN, True, anchor="w").pack(fill="x", pady=(10, 3))
+        canvas = tk.Canvas(parent, background=CARD, highlightthickness=0, height=125, width=1)
+        canvas.pack(fill="x")
+        self._label(parent, tr("颜色表示相对强度"), 8, SOFT, anchor="w").pack(fill="x")
+        future = timer = None
+        photos = []
+
+        def cancel(event=None):
+            nonlocal timer
+            if timer is not None:
+                canvas.after_cancel(timer)
+                timer = None
+
+        def paint(event=None):
+            nonlocal future, timer
+            cancel()
+            width, height = canvas.winfo_width(), canvas.winfo_height()
+            if not canvas.winfo_viewable() or width < 100:
+                return
+            if future is None or future.cancelled():
+                try:
+                    future = self.spectrograms.request(path, "guide")
+                except OSError:
+                    future = None
+            canvas.delete("all")
+            photos.clear()
+            draw_future(canvas, (56, 6, width - 9, height - 23), future, photos, (self.family, 8))
+            if future is not None and not future.done():
+                timer = canvas.after(45, paint)
+
+        canvas.bind("<Map>", paint)
+        canvas.bind("<Configure>", paint)
+        canvas.bind("<Unmap>", cancel)
+        canvas.bind("<Destroy>", cancel)
 
     def _refresh_records(self):
         self._ensure_tab("records")
@@ -1400,6 +1439,8 @@ class LibraryWindow:
         if self._disposed:
             return
         self._disposed = True
+        if self._owns_spectrograms:
+            self.spectrograms.close()
         self._cancel_default_detail()
         self._species_panels.clear()
         self._current_panel = None

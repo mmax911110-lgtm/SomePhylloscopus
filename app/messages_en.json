@@ -482,5 +482,14 @@
   "还没有文件，先点「找到鸟了！」导入照片或叫声。": "Click Add files to import photos or recordings.",
   "选择鸟类照片或录音": "Choose bird photos or recordings",
   "鸟声候选": "Audio candidates",
-  "鸟声模型分数：{0}": "Audio model score: {0}"
+  "鸟声模型分数：{0}": "Audio model score: {0}",
+  "录音声谱图": "Recording spectrogram",
+  "录音声谱预览": "Recording overview",
+  "候选证据窗口": "Candidate evidence window",
+  "颜色表示相对强度": "Colors show relative intensity",
+  "正在生成声谱图…": "Rendering spectrogram…",
+  "声谱图暂不可用": "Spectrogram unavailable",
+  "未找到可靠候选": "No reliable match",
+  "暂无可显示的证据窗口": "No evidence window to show",
+  "{0} · 模型分数 {1}": "{0} · Model score {1}"
 }

@@ -21,6 +21,7 @@ from . import art
 from . import release
 from .audio_recognition import AUDIO_SUFFIXES
 from .scene import BirdScene, paint_branches
+from .spectrogram import SpectrogramCache, WINDOW_SECONDS, draw_future
 
 DETECTION_MODES = {"普通整图": "normal", "分块补检": "tiled"}
 DEVICE_MODES = {"auto": "auto", "cuda": "cuda", "CPU（专项未验证）": "cpu"}
@@ -282,6 +283,8 @@ class WillowApplication:
         self.jobs, self.results, self.active = {}, {}, set()
         self.audio_keys = set()
         self._audio_view = False
+        self._recording_plots = None
+        self.spectrograms = SpectrogramCache(self.app_root)
         self.batch_keys = []
         self._photo_archived_in_batch = False
         self.current_result, self.current_bird = None, None
@@ -1155,7 +1158,7 @@ class WillowApplication:
                 return
             self.library_window = LibraryWindow(self.window, library, self.app_root,
                 on_play=self.play_bird_audio, initial_tab=tab, result=result, on_use_hero=self._choose_record_hero,
-                family=self.family)
+                family=self.family, spectrograms=self.spectrograms)
         except Exception as exc:
             self.logger.exception("打开本地鸟种库失败")
             self.status.set(tr("本地档案暂时无法打开：{0}").format(exc))
@@ -1469,6 +1472,7 @@ class WillowApplication:
             self.handler.close()
             self.logger.removeHandler(self.handler)
             self.audio.close()
+            self.spectrograms.close()
             if self.tray is not None:
                 self.tray.close()
             if self.scene is not None:
@@ -1633,6 +1637,7 @@ class WillowApplication:
 
     def _select_recording(self, key):
         result = self.current_result or {}
+        self._recording_plots = None
         self.photo_message.set(Path(self.jobs[key]).name)
         candidates = (result.get("candidates") or [])[:3]
         self._flow_photos.clear()
@@ -1732,17 +1737,62 @@ class WillowApplication:
     def _draw_recording_preview(self, result):
         canvas = self.preview
         canvas.delete("all")
+        self._flow_photos.clear()
         w, h = canvas.winfo_width(), canvas.winfo_height()
-        if w < self._px(80) or h < self._px(55):
+        if w < self._px(160) or h < self._px(82):
             return
-        duration = (result or {}).get("duration_seconds")
-        model = (result or {}).get("model")
-        summary = " · ".join(part for part in (tr("录音时长：{0:.1f} 秒").format(duration)
-                                              if isinstance(duration, (int, float)) else None, model) if part)
-        if summary:
-            canvas.create_text(w / 2, h * .35, text=summary, fill=INK_SOFT,
-                               font=self.f_body, width=max(1, w - self._px(24)))
-        canvas.create_window(w / 2, h * (.62 if summary else .5), window=self.listen_button)
+        P = self._px
+        result = result or {}
+        candidates = result.get("candidates") or ()
+        selected = self.bird_tree.selection()
+        rank = int(selected[0]) if selected else 0
+        candidate = candidates[rank] if rank < len(candidates) else None
+        evidence = candidate.get("evidence_seconds") if candidate else None
+        path = self._selected_audio()
+        key = (path, evidence)
+        if not self._recording_plots or self._recording_plots[0] != key:
+            overview = segment = None
+            try:
+                overview = self.spectrograms.request(path, "overview", evidence)
+                if evidence is not None:
+                    segment = self.spectrograms.request(path, "evidence", evidence)
+            except OSError as error:
+                self.logger.warning("声谱图暂不可用 %s：%s", path, error)
+            self._recording_plots = key, overview, segment
+        _, overview, segment = self._recording_plots
+        has_evidence = evidence is not None
+        left, right = P(55), w - P(10)
+        mid = (left + right) / 2
+        above, below = P(23), h - P(52)
+        source_right = mid - P(41) if has_evidence else right
+        canvas.create_text(left, P(10), anchor="w", text=tr("录音声谱预览"), fill=INK, font=self.f_body)
+        duration = result.get("duration_seconds")
+        highlight = None
+        if has_evidence:
+            end = evidence + WINDOW_SECONDS
+            highlight = (evidence, min(end, duration) if isinstance(duration, (int, float)) else end)
+        draw_future(canvas, (left, above, source_right, below), overview, self._flow_photos,
+                    (self.family, 8), highlight=highlight)
+        if has_evidence:
+            segment_left = mid + P(42)
+            canvas.create_text(segment_left, P(10), anchor="w", text=tr("候选证据窗口"), fill=INK, font=self.f_body)
+            canvas.create_line(mid - P(32), (above + below) / 2, mid - P(17), (above + below) / 2,
+                               fill=OLIVE, width=P(2), arrow="last")
+            draw_future(canvas, (segment_left, above, right, below), segment, self._flow_photos, (self.family, 8))
+        model = result.get("model") or ""
+        if candidate:
+            summary = tr("{0} · 模型分数 {1}").format(self._audio_candidate_name(candidate), self._pct(candidate.get("confidence")))
+        elif model:
+            summary = tr("未找到可靠候选") if result.get("status") == "no_match" else tr("暂无可显示的证据窗口")
+        else:
+            summary = ""
+        if model:
+            summary = f"{model} → {summary}"
+        canvas.create_text(left, h - P(15), text=summary or tr("颜色表示相对强度"), fill=INK_SOFT,
+                           anchor="w", font=(self.family, 9), width=max(1, w - left - P(135)))
+        canvas.create_window(right, h - P(16), anchor="e", window=self.listen_button)
+        if any(future is not None and not future.done() for future in (overview, segment)):
+            self._preview_id = self.window.after(45, self._refresh_preview)
 
     def _stamp_image(self, result):
         kind = result_kind(result)
@@ -2004,6 +2054,7 @@ class WillowApplication:
             rank = int(selected[0])
             if rank < len(candidates):
                 self._show_audio_candidate(candidates[rank])
+                self._refresh_preview()
             return
         box = self.current_result["boxes"][int(selected[0])]
         self.current_bird = box
