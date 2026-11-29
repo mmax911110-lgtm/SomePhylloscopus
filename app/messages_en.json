@@ -491,5 +491,22 @@
   "声谱图暂不可用": "Spectrogram unavailable",
   "未找到可靠候选": "No reliable match",
   "暂无可显示的证据窗口": "No evidence window to show",
-  "{0} · 模型分数 {1}": "{0} · Model score {1}"
+  "{0} · 模型分数 {1}": "{0} · Model score {1}",
+  "拍摄地区": "Region",
+  "不限地区": "Any region",
+  "黑龙江": "Heilongjiang",
+  "吉林": "Jilin",
+  "陕西": "Shaanxi",
+  "青海": "Qinghai",
+  "四川": "Sichuan",
+  "云南": "Yunnan",
+  "贵州": "Guizhou",
+  "西藏": "Xizang",
+  "广西": "Guangxi",
+  "广东": "Guangdong",
+  "海南": "Hainan",
+  "香港": "Hong Kong",
+  "台湾": "Taiwan",
+  "地区辅助排序": "Region-assisted ranking",
+  "地区辅助排序 · {0}": "Region-assisted ranking · {0}"
 }

@@ -197,7 +197,7 @@ class WillowOnlyEngine:
         return {"status": "reviewed", "selected_rows": selected, "head_called": True,
                 "binding": self.head.binding}
 
-    def recognize(self, source_path, output_root, detection_mode="normal"):
+    def recognize(self, source_path, output_root, detection_mode="normal", *, region=""):
         if self.closed:
             raise RuntimeError("识别器已经关闭")
         from engine import read_image, save_result
@@ -241,6 +241,9 @@ class WillowOnlyEngine:
                     row.update(gate_status="uncertain", gate_message="无法确认：门控或专项不可用，原判和裁图已保留。", specialist=None)
                 review = {"status": "unavailable", "error": str(exc), "selected_rows": [],
                           "head_called": self.head_calls > calls_before}
+        if region:
+            from .regional_prior import adjust_photo_species
+            adjust_photo_species(rows, region)
         status, message = summarize(rows)
         folder = Path(original["event_dir"])
         annotated_path = folder / "willow_annotated.png"
@@ -303,6 +306,7 @@ def annotate(image, rows):
 
 
 def write_report(result):
+    from .regional_prior import REGIONS
     esc = lambda value: html.escape(str(value))
     rows = []
     for box in result["boxes"]:
@@ -310,9 +314,11 @@ def write_report(result):
         prediction = expert.get("common_name") or ("组外或无法确认" if expert else "未运行")
         alternatives = "".join("<li>" + esc(p["common_name"]) + "：" + esc(round(p["confidence"], 4)) + "</li>"
                                for p in expert.get("top3", []))
+        adjustment = expert.get("regional_adjustment")
+        regional_note = ("<p>地区辅助排序 · " + esc(REGIONS[adjustment["region"]]) + "</p>") if adjustment else ""
         rows.append("<article><h2>" + esc(box["bird_id"]) + "</h2><img src=\"" + esc(Path(box["crop_path"]).name) +
                     "\"><p>" + esc(box["gate_message"]) + "</p><p>原网络：" + esc(box["original_name"]) +
-                    "；专项诊断：" + esc(prediction) + "</p><p>检测置信度：" + esc(round(box["detection_confidence"], 4)) +
+                    "；专项诊断：" + esc(prediction) + "</p>" + regional_note + "<p>检测置信度：" + esc(round(box["detection_confidence"], 4)) +
                     "；坐标：" + esc(box["xyxy"]) + "</p>" + ("<ol>" + alternatives + "</ol>" if alternatives else "") + "</article>")
     document = ('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>柳莺识别结果</title>'
                 '<style>body{font:16px sans-serif;max-width:1000px;margin:32px auto;line-height:1.6}img{max-width:100%;max-height:500px}article{border-top:1px solid #ddd;padding:18px 0}article img{max-height:220px}</style>'

@@ -22,6 +22,7 @@ from . import release
 from .audio_recognition import AUDIO_SUFFIXES
 from .scene import BirdScene, paint_branches
 from .spectrogram import SpectrogramCache, WINDOW_SECONDS, draw_future
+from .regional_prior import REGIONS, prefer_regional
 
 DETECTION_MODES = {"普通整图": "normal", "分块补检": "tiled"}
 DEVICE_MODES = {"auto": "auto", "cuda": "cuda", "CPU（专项未验证）": "cpu"}
@@ -176,11 +177,19 @@ class RecognitionWorker(threading.Thread):
                 if job is None:
                     return
                 key, source = job[:2]
+                region = job[6].get("recognition_region", "")
                 self.events.put(("started", key))
                 try:
                     if Path(source).suffix.lower() in AUDIO_SUFFIXES:
                         try:
                             result = self._recognize_audio(Path(source))
+                            if region and result.get("status") in {"identified", "uncertain"}:
+                                ranked, adjustment = prefer_regional(
+                                    result.get("candidates") or [], region,
+                                    minimum_score=self.audio_engine.policy.minimum_score if result["status"] == "identified" else 0,
+                                    maximum_gap=.03)
+                                if adjustment:
+                                    result.update(candidates=ranked, regional_adjustment=adjustment)
                         except InterruptedError:
                             self.events.put(("cancelled", key))
                             continue
@@ -223,7 +232,9 @@ class RecognitionWorker(threading.Thread):
                 progress=lambda message: self.events.put(("progress", key, str(message))),
                 config=deepcopy(config))
             self.engine_key = engine_key
-        return self.engine.recognize(source, output, detection_mode=mode)
+        region = config.get("recognition_region", "")
+        options = {"region": region} if region else {}
+        return self.engine.recognize(source, output, detection_mode=mode, **options)
 
 
 class WillowApplication:
@@ -267,6 +278,8 @@ class WillowApplication:
         self.restart_language = False
         self.detection_choices = {tr(label): label for label in DETECTION_MODES}
         self.device_choices = {tr(label): mode for label, mode in DEVICE_MODES.items()}
+        self.region_choices = {tr(label): code for code, label in REGIONS.items()}
+        self.region = tk.StringVar(window, tr(REGIONS.get(settings.get("recognition_region"), REGIONS[""])))
         self.package = tk.StringVar(window, str(self.config.get("_resolved_package_root") or
                                                settings.get("package_root") or package_root or ""))
         saved_device = settings.get("device", "auto")
@@ -556,6 +569,10 @@ class WillowApplication:
         self.device_box = ttk.Combobox(self.settings_card, textvariable=self.device,
             values=list(self.device_choices), state="readonly", width=10, font=self.f_body)
         self.device_box.grid(row=2, column=1, sticky="ew", padx=(P(10), 0))
+        ttk.Label(self.settings_card, text=tr("拍摄地区"), style="Card.TLabel").grid(row=3, column=0, sticky="w")
+        self.region_box = ttk.Combobox(self.settings_card, textvariable=self.region,
+            values=list(self.region_choices), state="readonly", width=10, font=self.f_body)
+        self.region_box.grid(row=3, column=1, sticky="ew", padx=(P(10), 0), pady=(P(6), 0))
 
         # ------------- preview card
         self.preview_card = self._card()
@@ -663,7 +680,7 @@ class WillowApplication:
         footer = (M, H - P(64), W - M, H - P(8))
         bottom = footer[1] - G
         left_w = P(262)
-        settings_h = P(140)
+        settings_h = P(167)
         rx = M + left_w + G
         prev_h = int((bottom - top) * (.6 if bottom - top > P(420) else .56))
         birds_w = int((W - M - rx - G) * .42)
@@ -1314,7 +1331,8 @@ class WillowApplication:
     def save_settings(self, *, language=None):
         self.settings_path.parent.mkdir(parents=True, exist_ok=True)
         value = {**self.settings, "package_root": self.package.get(), "device": self.device_choices[self.device.get()],
-                 "detection_mode": self.detection_choices[self.detection_mode.get()], "language": language or self.language}
+                 "detection_mode": self.detection_choices[self.detection_mode.get()], "language": language or self.language,
+                 "recognition_region": self.region_choices[self.region.get()]}
         temporary = self.settings_path.with_suffix(".tmp")
         temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         temporary.replace(self.settings_path)
@@ -1338,7 +1356,7 @@ class WillowApplication:
         self.busy = value
         for widget in (self.add_button, self.start_button, self.package_button, self.clear_button):
             widget.configure(state="disabled" if value else "normal")
-        for widget in (self.mode_box, self.device_box):
+        for widget in (self.mode_box, self.device_box, self.region_box):
             widget.configure(state="disabled" if value else "readonly")
         self.cancel_button.configure(state="normal" if value else "disabled")
         self._refresh_language_controls()
@@ -1369,6 +1387,7 @@ class WillowApplication:
         # paint the queued state now, before the worker starts competing for the CPU
         self.window.update_idletasks()
         config = deepcopy(self.config)
+        config["recognition_region"] = self.region_choices[self.region.get()]
         for key, source in self.jobs.items():
             self.worker.commands.put((key, source, package, device, mode, self.output_root, config))
 
@@ -1667,6 +1686,9 @@ class WillowApplication:
         if candidate.get("evidence_seconds") is not None:
             lines.append((tr("证据片段从 {0:.1f} 秒开始").format(candidate["evidence_seconds"]), "key"))
         lines.append((tr("候选分数需结合录音质量和其他证据判断。"), "note"))
+        adjustment = (self.current_result or {}).get("regional_adjustment")
+        if adjustment:
+            lines.append((tr("地区辅助排序 · {0}").format(tr(REGIONS[adjustment["region"]])), "note"))
         self._set_detail_lines(lines)
 
     def _draw_crop_placeholder(self, text):
@@ -2076,6 +2098,9 @@ class WillowApplication:
             lines.append((tr("原判保留，不强行指定专项鸟种。"), "note"))
         specialist = box.get("specialist")
         if isinstance(specialist, dict):
+            adjustment = specialist.get("regional_adjustment")
+            if adjustment:
+                lines.append((tr("地区辅助排序 · {0}").format(tr(REGIONS[adjustment["region"]])), "note"))
             expanded = specialist.get("version") == "willow50-global-specialist-v1"
             if expanded:
                 prefix = tr("专项倾向相似组外鸟：") if specialist.get("decision_kind") == "similar_non_willow" else tr("50种专项：")
