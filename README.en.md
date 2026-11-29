@@ -60,7 +60,9 @@ To give the home screen some life, we let the little leaf warbler out from besid
 
 ### Which file to download
 
-New users can use the [Windows NVIDIA Setup wizard](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/download/v0.1.0/SomePhylloscopus-v0.1.0-Windows-NVIDIA-Setup.exe). Choose an installation folder, then let it download, verify, install, and create a Start menu shortcut. The wizard supports English and Simplified Chinese and can reuse a complete ZIP or a folder of parts while preserving those originals. Desktop shortcut creation and launching the app after setup are selected by default; you can uncheck either. Allow **30 GB** free during setup; the installed app uses about **10.1 GiB**. The portable downloader below remains available.
+For v0.1.0, use the [Windows NVIDIA Setup wizard](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/download/v0.1.0/SomePhylloscopus-v0.1.0-Windows-NVIDIA-Setup.exe). Choose an installation folder, then let it download, verify, install, and create a Start menu shortcut. The wizard supports English and Simplified Chinese and can reuse a complete ZIP or a folder of parts while preserving those originals. Desktop shortcut creation and launching the app after setup are selected by default; you can uncheck either. Allow **30 GB** free during setup; the installed app uses about **10.1 GiB**. The portable downloader below remains available.
+
+**v0.2.0** adds offline call identification, spectrograms, optional regional ranking, and full field-guide plate previews.
 
 | What you want to do | Where to get it | What it contains |
 | --- | --- | --- |
@@ -80,7 +82,7 @@ Use 64-bit Windows 10 or 11 with a CUDA- and BF16-capable NVIDIA GPU and a compa
 1. Compare the SHA-256 shown on the release page with the `Hash` returned by PowerShell. Replace the example name with the file you downloaded. [PowerShell Get-FileHash](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash)
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 -LiteralPath '.\SomePhylloscopus-v0.1.0-Windows-NVIDIA.zip'
+   Get-FileHash -Algorithm SHA256 -LiteralPath '.\SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip'
    ```
 
 2. Extract the entire archive to a writable directory. Keep `柳莺识别.exe` alongside `app/`, `NVIDIA/`, `models/`, `assets/`, `config/`, and `vendor/`. The two vision encoders are under `NVIDIA/models/`. Python and the CUDA user-space libraries are under `NVIDIA/runtime/`.
@@ -181,7 +183,7 @@ SomePhylloscopus/
 ### Windows portable edition
 
 ```text
-SomePhylloscopus-v0.1.0-Windows-NVIDIA/
+SomePhylloscopus-v0.2.0-Windows-NVIDIA/
 ├── 柳莺识别.exe                     # App launcher
 ├── 环境检查.cmd                     # Startup check
 ├── 先读我.txt                       # Quick start

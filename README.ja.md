@@ -60,7 +60,9 @@
 
 ### ダウンロードするファイル
 
-初めて使う場合は [Windows NVIDIA インストールウィザード](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/download/v0.1.0/SomePhylloscopus-v0.1.0-Windows-NVIDIA-Setup.exe) を利用できます。英語または簡体字中国語の画面で保存先を選ぶと、ダウンロード、検証、インストール、スタートメニューへの登録を行います。取得済みの完全な ZIP や分割ファイルも再利用でき、元ファイルは削除しません。デスクトップショートカットの作成とインストール後の起動は、初期状態で選択されています。不要な場合はチェックを外せます。インストール中は **30 GB** の空き容量を推奨し、完了後は約 **10.1 GiB** です。従来のポータブル版ダウンローダーも引き続き利用できます。
+v0.1.0 には [Windows NVIDIA インストールウィザード](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/download/v0.1.0/SomePhylloscopus-v0.1.0-Windows-NVIDIA-Setup.exe) を利用できます。英語または簡体字中国語の画面で保存先を選ぶと、ダウンロード、検証、インストール、スタートメニューへの登録を行います。取得済みの完全な ZIP や分割ファイルも再利用でき、元ファイルは削除しません。デスクトップショートカットの作成とインストール後の起動は、初期状態で選択されています。不要な場合はチェックを外せます。インストール中は **30 GB** の空き容量を推奨し、完了後は約 **10.1 GiB** です。従来のポータブル版ダウンローダーも引き続き利用できます。
+
+**v0.2.0** では、オフラインの鳴き声識別、スペクトログラム、地域情報による候補順位の調整、図版全体の表示を追加しました。
 
 | 目的 | 入手先 | 内容 |
 | --- | --- | --- |
@@ -80,7 +82,7 @@
 1. PowerShell の `Hash` をリリースページの SHA-256 と照合します。ファイル名はダウンロードしたものに置き換えてください。[PowerShell Get-FileHash](https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash)
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 -LiteralPath '.\SomePhylloscopus-v0.1.0-Windows-NVIDIA.zip'
+   Get-FileHash -Algorithm SHA256 -LiteralPath '.\SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip'
    ```
 
 2. 書き込みできる場所に全体を解凍します。`柳莺识别.exe` と `app/`、`NVIDIA/`、`models/`、`assets/`、`config/`、`vendor/` を同じ階層に置きます。二つの視覚モデルは `NVIDIA/models/`、Python と CUDA のユーザー空間ライブラリは `NVIDIA/runtime/` にあります。
@@ -181,7 +183,7 @@ SomePhylloscopus/
 ### Windows ポータブル版
 
 ```text
-SomePhylloscopus-v0.1.0-Windows-NVIDIA/
+SomePhylloscopus-v0.2.0-Windows-NVIDIA/
 ├── 柳莺识别.exe                     # 起動用 EXE
 ├── 环境检查.cmd                     # 起動環境の確認
 ├── 先读我.txt                       # 最初に読む案内
