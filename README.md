@@ -1,5 +1,8 @@
 # 某种柳莺 · SomePhylloscopus
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24736322.svg)](https://doi.org/10.5281/zenodo.24736322)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md)
 
 一款跑在 Windows 本地的观鸟照片辅助工具，主攻柳莺。
@@ -242,7 +245,7 @@ GitHub 仓库只放源码。光 BioCLIP 2.5 单个权重就有约 **3.67 GiB**�
 
 根据 GNU GPL v3.0 第 13 条，本项目代码可与采用 AGPL-3.0 的组件（如 Ultralytics YOLO）合法组合分发；在包含 Ultralytics 等 AGPL-3.0 组件的完整便携包或组合发行版中，组合整体同时适用 AGPL-3.0 第 13 条关于远程网络交互提供对应源码的义务。BioCLIP 权重（MIT）、BirdNET+ 音频权重（Apache-2.0）、第三方运行库、图鉴照片、离线录音和字体各自遵循其上游许可，不受自有代码许可证替换。便携版随包保留对应的署名及完整许可文件。[第三方声明](docs/sources/third-party-notices.md)
 
-如需在论文、报告或数据整理工作流中引用本软件，可使用仓库右上角 **Cite this repository**（读取 [CITATION.cff](CITATION.cff)）或关联 GitHub Release 生成的 Zenodo DOI。
+如需在论文、报告或数据整理工作流中引用本软件，可使用仓库右上角 **Cite this repository**（读取 [CITATION.cff](CITATION.cff)）或直接引用 Zenodo DOI：[10.5281/zenodo.24736322](https://doi.org/10.5281/zenodo.24736322)（v0.2.1 版本 DOI：[10.5281/zenodo.24736323](https://doi.org/10.5281/zenodo.24736323)）。
 
 ## 数据集、素材来源与权利反馈
 

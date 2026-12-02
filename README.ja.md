@@ -1,5 +1,8 @@
 # SomePhylloscopus · あるムシクイ
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24736322.svg)](https://doi.org/10.5281/zenodo.24736322)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 [简体中文](README.md) · [English](README.en.md) · **日本語**
 
 ムシクイ類を中心に、野鳥写真の整理と種の識別を手伝う Windows 用のデスクトップアプリです。
@@ -236,7 +239,7 @@ GitHub リポジトリはソース用です。BioCLIP 2.5 の重みだけで約 
 
 GNU GPL v3.0 第13条に基づき、本コードは Ultralytics YOLO などの AGPL-3.0 コンポーネントと組み合わせて配布できます。AGPL-3.0 コンポーネントを含む完全なポータブル版などの結合著作物には、ネットワーク越しの利用に関する GNU AGPL v3.0 第13条の要件が結合全体に適用されます。BioCLIP の重み（MIT）、BirdNET+ の音声重み（Apache-2.0）、第三者ライブラリ、写真、録音、フォントには、それぞれの上流ライセンスが引き続き適用されます。ポータブル版にも対応するクレジットとライセンスを同梱します。[第三者ライセンス案内](docs/sources/third-party-notices.md)
 
-研究や業務で本ソフトウェアを引用する際は、リポジトリの **Cite this repository**（[CITATION.cff](CITATION.cff)）または GitHub Releases と連携した Zenodo DOI をご利用ください。
+研究や業務で本ソフトウェアを引用する際は、リポジトリの **Cite this repository**（[CITATION.cff](CITATION.cff)）または Zenodo DOI（[10.5281/zenodo.24736322](https://doi.org/10.5281/zenodo.24736322)、v0.2.1 版別 DOI：[10.5281/zenodo.24736323](https://doi.org/10.5281/zenodo.24736323)）をご利用ください。
 
 ## データセット・素材の出典と権利に関する連絡
 

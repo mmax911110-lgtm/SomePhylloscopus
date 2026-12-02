@@ -1,5 +1,8 @@
 # SomePhylloscopus
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24736322.svg)](https://doi.org/10.5281/zenodo.24736322)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+
 [简体中文](README.md) · **English** · [日本語](README.ja.md)
 
 A Windows desktop tool for reviewing bird photos, with a focus on leaf warblers.
@@ -236,7 +239,7 @@ Project-owned source code in this repository is licensed under the **GNU General
 
 Under Section 13 of GNU GPL v3.0, this software may be combined and conveyed with AGPL-3.0 components such as Ultralytics YOLO; when distributed as a combined work containing AGPL-3.0 components (for example, in the complete portable edition), Section 13 of the GNU AGPL v3.0 regarding remote network interaction applies to the combination as a whole. BioCLIP weights (MIT), BirdNET+ audio weights (Apache-2.0), runtime libraries, photographs, recordings, and fonts remain under their respective upstream terms. The portable edition keeps the applicable credits and licenses. [Third-party notices](docs/sources/third-party-notices.md)
 
-To cite SomePhylloscopus in publications or workflows, use GitHub's **Cite this repository** button ([CITATION.cff](CITATION.cff)) or the Zenodo DOI minted from GitHub Releases.
+To cite SomePhylloscopus in publications or workflows, use GitHub's **Cite this repository** button ([CITATION.cff](CITATION.cff)) or the Zenodo DOI: [10.5281/zenodo.24736322](https://doi.org/10.5281/zenodo.24736322) (v0.2.1 version DOI: [10.5281/zenodo.24736323](https://doi.org/10.5281/zenodo.24736323)).
 
 ## Datasets, media sources, and rights inquiries
 
