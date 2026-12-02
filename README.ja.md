@@ -64,6 +64,8 @@ v0.1.0 には [Windows NVIDIA インストールウィザード](https://github.
 
 **v0.2.0** では、オフラインの鳴き声識別、スペクトログラム、地域情報による候補順位の調整、図版全体の表示を追加しました。
 
+**v0.2.1** では、64 ビット版 Windows と Python 3.11 以降に対応する [pip インストーラー](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/tag/v0.2.1) を追加しました。v0.2.0 の Windows NVIDIA パッケージを使用し、取得済みの ZIP や pip でインストール済みのフォルダーを再利用できます。
+
 | 目的 | 入手先 | 内容 |
 | --- | --- | --- |
 | Windows で使用する | [GitHub Releases](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases) の **Windows NVIDIA ポータブル版** | `柳莺识别.exe`、図鑑素材、モデルの重み、ランタイムを含む一式です。 |

@@ -64,6 +64,8 @@ v0.1.0 的用户可下载 [Windows NVIDIA 安装向导](https://github.com/mmax9
 
 **v0.2.0** 加入离线鸟声识别、声谱图、地区辅助排序和完整鸟种图版。
 
+**v0.2.1** 新增 [pip 安装入口](distribution/pip/README.md)，沿用 v0.2.0 的完整 Windows NVIDIA 运行包，支持复用已下载的 ZIP 或此前的 `pip` 安装目录。[v0.2.1 下载页](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/tag/v0.2.1)
+
 ![安装向导支持在线下载、已有完整 ZIP 和已有分件](docs/screenshots/installer-sources.png)
 
 | 用途 | 去哪下 | 里头有什么 |

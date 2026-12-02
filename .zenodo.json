@@ -3,7 +3,7 @@
   "upload_type": "software",
   "access_right": "open",
   "license": "GPL-3.0-or-later",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "<p><strong>SomePhylloscopus</strong> (某种柳莺) is an offline desktop application for fine-grained per-bird detection, cropping, and specialist species review of leaf warblers (<em>Phylloscopus</em>) and lookalike species in field photographs and audio recordings.</p><p>Key capabilities include whole-image and tiled small-bird detection, dual frozen BioCLIP (2 and 2.5) feature encoding, abstaining group gating to avoid forced false-positive assignments, a 58-class leaf-warbler specialist head with Tip-Adapter and GDA score fusion, offline BirdNET+ call recognition with spectrogram inspection, a 58-species local reference guide, and traceable per-bird JSON/HTML/SQLite evidence records.</p><p>Project-owned source code in this repository is licensed under the GNU General Public License v3.0 or later (<code>GPL-3.0-or-later</code>). Upstream pretrained weights, runtime libraries (including Ultralytics YOLO under AGPL-3.0 when combined in full binary distributions), photographs, audio recordings, and fonts remain governed by their respective upstream licenses as documented in <code>docs/sources/</code>.</p>",
   "creators": [
     {

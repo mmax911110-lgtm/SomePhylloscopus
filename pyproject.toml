@@ -1,13 +1,15 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "somephylloscopus"
-version = "0.2.0"
+version = "0.2.1"
 description = "Install and launch the SomePhylloscopus Windows NVIDIA edition"
 readme = "distribution/pip/README.md"
 requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 classifiers = [
     "Operating System :: Microsoft :: Windows :: Windows 10",
     "Programming Language :: Python :: 3",
@@ -16,7 +18,7 @@ classifiers = [
 
 [project.urls]
 "Source" = "https://github.com/mmax911110-lgtm/SomePhylloscopus"
-"Windows release" = "https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/tag/v0.2.0"
+"Windows release" = "https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/tag/v0.2.1"
 
 [project.scripts]
 somephylloscopus = "somephylloscopus.__main__:main"

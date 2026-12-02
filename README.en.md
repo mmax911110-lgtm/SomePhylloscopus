@@ -64,6 +64,8 @@ For v0.1.0, use the [Windows NVIDIA Setup wizard](https://github.com/mmax911110-
 
 **v0.2.0** adds offline call identification, spectrograms, optional regional ranking, and full field-guide plate previews.
 
+**v0.2.1** adds a [pip installer](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases/tag/v0.2.1) for Python 3.11 or later on 64-bit Windows. It uses the v0.2.0 Windows NVIDIA bundle and can reuse a downloaded ZIP or an existing pip-managed installation.
+
 | What you want to do | Where to get it | What it contains |
 | --- | --- | --- |
 | Run the app on Windows | **Windows NVIDIA portable edition** on [GitHub Releases](https://github.com/mmax911110-lgtm/SomePhylloscopus/releases) | The complete app, including `柳莺识别.exe`, field-guide media, model weights, and runtime libraries. |

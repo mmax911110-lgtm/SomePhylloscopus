@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use SomePhylloscopus in your research or workflow, please cite it using the metadata from this file."
 type: software
 title: "SomePhylloscopus: Offline Per-Bird Photo and Audio Review Tool for Leaf Warblers"
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-02
 license: GPL-3.0-or-later
 repository-code: "https://github.com/mmax911110-lgtm/SomePhylloscopus"

@@ -12,13 +12,16 @@ import platform
 import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
 
 EXE = Path('柳莺识别.exe')
+RELEASE_CONFIG = Path('config/release.json')
+PAYLOAD_VERSION = '0.2.0'
+REPOSITORY = 'mmax911110-lgtm/SomePhylloscopus'
 REQUIRED = (EXE, Path('app/gui.py'), Path('NVIDIA/runtime/pythonw.exe'),
-            Path('assets/plates/index.json'))
+            Path('assets/plates/index.json'), RELEASE_CONFIG)
 DOWNLOAD_SCRIPT = 'Download-Windows-NVIDIA.cmd'
 DOWNLOAD_COMMAND = r"""$ErrorActionPreference = 'Stop'
 $body = [IO.File]::ReadAllText($env:SOMEPHYLLOSCOPUS_DOWNLOADER)
@@ -33,6 +36,32 @@ def package_release():
 
 def ready(folder):
     return all((folder / relative).is_file() for relative in REQUIRED)
+
+
+def release_stamp(folder):
+    return json.loads((folder / RELEASE_CONFIG).read_text(encoding='utf-8-sig'))
+
+
+def needs_version_update(stamp):
+    return stamp.get('github_repository') == REPOSITORY and stamp.get('version') == PAYLOAD_VERSION
+
+
+def stamp_version(folder, installed_version):
+    stamp = release_stamp(folder)
+    if not needs_version_update(stamp):
+        return
+    stamp['version'] = installed_version
+    target = folder / RELEASE_CONFIG
+    pending = None
+    try:
+        with NamedTemporaryFile(dir=target.parent, suffix='.tmp', delete=False, mode='w',
+                                encoding='utf-8') as stream:
+            pending = Path(stream.name)
+            stream.write(json.dumps(stamp, ensure_ascii=False, indent=2) + '\n')
+        pending.replace(target)
+    finally:
+        if pending is not None:
+            pending.unlink(missing_ok=True)
 
 
 def verify_archive(path, release):
@@ -73,7 +102,7 @@ def receive(directory, release):
     return directory / release['file']
 
 
-def extract_installation(archive_path, root, destination):
+def extract_installation(archive_path, root, destination, installed_version):
     with ZipFile(archive_path) as archive:
         payload = destination.name
         names = archive.namelist()
@@ -88,12 +117,14 @@ def extract_installation(archive_path, root, destination):
             unpacked = Path(staging) / payload
             if not ready(unpacked):
                 raise ValueError('The extracted application is missing required release files.')
+            stamp_version(unpacked, installed_version)
             unpacked.rename(destination)
 
 
-def install(root, destination, release, local_archive):
+def install(root, destination, release, local_archive, installed_version):
     with install_lock(root):
         if ready(destination):
+            stamp_version(destination, installed_version)
             return
         if destination.exists():
             raise ValueError(f'The folder at {destination} is incomplete. Choose another --install-dir.')
@@ -104,7 +135,7 @@ def install(root, destination, release, local_archive):
             archive = local_archive
         print(f'Checking ZIP SHA-256: {archive}', flush=True)
         verify_archive(archive, release)
-        extract_installation(archive, root, destination)
+        extract_installation(archive, root, destination, installed_version)
         if local_archive is None:
             archive.unlink()
             (cache / DOWNLOAD_SCRIPT).unlink()
@@ -114,7 +145,8 @@ def install(root, destination, release, local_archive):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', action='version', version=f'SomePhylloscopus {version("somephylloscopus")}')
+    installed_version = version('somephylloscopus')
+    parser.add_argument('--version', action='version', version=f'SomePhylloscopus {installed_version}')
     parser.add_argument('--install-dir', type=Path, help='Parent folder for the app and download files')
     parser.add_argument('--archive', type=Path, help='Reuse an existing complete official ZIP')
     parser.add_argument('--install-only', action='store_true', help='Install without opening the app')
@@ -129,10 +161,10 @@ def main(argv=None):
     release = package_release()
     destination = root / Path(release['file']).stem
     try:
-        if not ready(destination):
+        if not ready(destination) or needs_version_update(release_stamp(destination)):
             root.mkdir(parents=True, exist_ok=True)
             archive = args.archive.expanduser().resolve() if args.archive is not None else None
-            install(root, destination, release, archive)
+            install(root, destination, release, archive, installed_version)
         print(f'SomePhylloscopus is installed at {destination}', flush=True)
         if not args.install_only:
             subprocess.Popen([str(destination / EXE), *media], cwd=destination)
