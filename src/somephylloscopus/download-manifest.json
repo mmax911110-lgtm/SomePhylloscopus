@@ -1,0 +1,27 @@
+{
+  "file": "SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip",
+  "bytes": 6179448051,
+  "sha256": "2fbc0b12d032e0584b51e6c598a4aa444bb230b06da47c8b124ef86481e0f825",
+  "parts": [
+    {
+      "file": "SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip.part01",
+      "bytes": 1610612736,
+      "sha256": "022ca444e17fd449d44c6edb0f696ca9f41fd6ff534a25ce143e2f8f99b93e32"
+    },
+    {
+      "file": "SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip.part02",
+      "bytes": 1610612736,
+      "sha256": "caed78980acd66aae804a7573285962ad527b7157f7365c3019cb81c50d06c8a"
+    },
+    {
+      "file": "SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip.part03",
+      "bytes": 1610612736,
+      "sha256": "33ec1566c482ebd33a0ef3489800ce3a6fc1c99b5d51ddbbf211987d8511dd7b"
+    },
+    {
+      "file": "SomePhylloscopus-v0.2.0-Windows-NVIDIA.zip.part04",
+      "bytes": 1347609843,
+      "sha256": "8be1b038e2fe905a4fed58eddee576f5844e08a38803e296f40dd1afefeb20af"
+    }
+  ]
+}
