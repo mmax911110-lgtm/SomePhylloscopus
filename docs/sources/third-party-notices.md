@@ -1,6 +1,6 @@
 # Third-party notices / 第三方声明
 
-本包由多种不同许可的组件组成，不能将整个包统一标注为 MIT 或“无条件商用”。各组件原始许可优先；完整许可和模型卡位于 `licenses`，依赖的原始 `*.dist-info` 和源码也随 `runtime/packages` 保留。`licenses/manifest.json` 记录所复制许可文件的校验值。
+本项目自有应用代码采用 **GNU General Public License v3.0 or later（`GPL-3.0-or-later`）** 授权（见仓库根目录 `LICENSE`）。完整便携包由多种不同许可的组件组成，不能将整个包统一标注为 MIT 或“无条件闭源商用”。根据 GPL-3.0 第 13 条，自有代码与 AGPL-3.0 组件（如 Ultralytics）组合分发时彼此兼容，组合整体须遵守 AGPL-3.0 第 13 条源码提供义务。各第三方组件、预训练权重及媒体素材的原始许可优先；完整许可和模型卡位于 `licenses`，依赖的原始 `*.dist-info` 和源码也随 `runtime/packages` 保留。`licenses/manifest.json` 记录所复制许可文件的校验值。
 
 ## 模型与推理代码
 

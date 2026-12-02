@@ -164,6 +164,9 @@ SomePhylloscopus/
 ├── README.md
 ├── README.en.md
 ├── README.ja.md
+├── LICENSE                      # GNU GPL v3.0 license text
+├── CITATION.cff                 # Software citation metadata
+├── .zenodo.json                 # Zenodo archiving & DOI metadata
 ├── app/                         # Desktop UI, detector interface, review, and archive
 │   ├── gui.py                   # Tkinter interface
 │   ├── backend.py               # Per-bird inference and specialist gate
@@ -225,11 +228,13 @@ The app's **Version and updates** dialog queries the latest stable GitHub Releas
 | Output and archive | Each run writes `willow_annotated.png`, `willow_result.json`, and `willow_report.html`. The local archive is SQLite. The certificate reads saved scores and candidates. [Local archive](app/library.py) · [Certificate](app/certificate.py) |
 | Versions and release | `config/release.json` stores the version and complete `owner/SomePhylloscopus` identifier for update checks. [Configuration](config/release.json) · [Update check](app/release.py) · [Release instructions](docs/GitHub发布与版本检查.md) |
 
-## License
+## License and citation
 
-The intended terms for project-owned code are **noncommercial use**, subject to the license text finalized for release. The standard MIT license permits commercial use and sale of copies. A noncommercial grant would be described as source-available. [MIT license](https://opensource.org/license/mit) · [Open Source Definition](https://opensource.org/osd)
+Project-owned source code in this repository is licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**; see [LICENSE](LICENSE) for the full text. [GNU GPL v3.0](https://www.gnu.org/licenses/gpl-3.0.html) · [OSI GPL-3.0 page](https://opensource.org/license/gpl-3-0)
 
-BioCLIP weights, Ultralytics, other runtime libraries, photographs, recordings, and fonts remain under their respective upstream terms. The portable edition keeps the applicable credits and licenses.
+Under Section 13 of GNU GPL v3.0, this software may be combined and conveyed with AGPL-3.0 components such as Ultralytics YOLO; when distributed as a combined work containing AGPL-3.0 components (for example, in the complete portable edition), Section 13 of the GNU AGPL v3.0 regarding remote network interaction applies to the combination as a whole. BioCLIP weights (MIT), BirdNET+ audio weights (Apache-2.0), runtime libraries, photographs, recordings, and fonts remain under their respective upstream terms. The portable edition keeps the applicable credits and licenses. [Third-party notices](docs/sources/third-party-notices.md)
+
+To cite SomePhylloscopus in publications or workflows, use GitHub's **Cite this repository** button ([CITATION.cff](CITATION.cff)) or the Zenodo DOI minted from GitHub Releases.
 
 ## Datasets, media sources, and rights inquiries
 

@@ -164,6 +164,9 @@ SomePhylloscopus/
 ├── README.md
 ├── README.en.md
 ├── README.ja.md
+├── LICENSE                      # GNU GPL v3.0 ライセンス全文
+├── CITATION.cff                 # 引用メタデータ
+├── .zenodo.json                 # Zenodo アーカイブ・DOI 設定
 ├── app/                         # デスクトップ画面、検出、精査、観察記録
 │   ├── gui.py                   # Tkinter 画面
 │   ├── backend.py               # 一羽ごとの推論と精査への振り分け
@@ -225,11 +228,13 @@ GitHub リポジトリはソース用です。BioCLIP 2.5 の重みだけで約 
 | 出力と観察記録 | 識別ごとに `willow_annotated.png`、`willow_result.json`、`willow_report.html` を生成します。観察記録はローカル SQLite に保存し、識別レポートは保存済みの結果からスコアや候補を表示します。[記録](app/library.py) · [識別レポート](app/certificate.py) |
 | バージョンと公開 | `config/release.json` に現在の版と完全な `owner/SomePhylloscopus` を設定します。[公開設定](config/release.json) · [更新確認](app/release.py) · [公開手順](docs/GitHub发布与版本检查.md) |
 
-## ライセンス
+## ライセンスと引用
 
-本プロジェクト独自のコードは **非商用での利用**を想定しています。具体的な範囲は正式なライセンス文書で定めます。標準の MIT ライセンスは商用利用や複製物の販売も認めています。非商用の条件を設ける場合は、ソース公開として案内します。[MIT ライセンス](https://opensource.org/license/mit) · [Open Source Definition](https://opensource.org/osd)
+本リポジトリにおける本プロジェクト独自のソースコードは **GNU General Public License v3.0 or later（`GPL-3.0-or-later`）** の下で公開されています。全文は [LICENSE](LICENSE) を参照してください。[GNU GPL v3.0 公式文書](https://www.gnu.org/licenses/gpl-3.0.html) · [OSI GPL-3.0](https://opensource.org/license/gpl-3-0)
 
-BioCLIP の重み、Ultralytics、第三者ライブラリ、写真、録音、フォントには、それぞれの上流のライセンスが適用されます。ポータブル版にも対応するクレジットとライセンスを同梱します。
+GNU GPL v3.0 第13条に基づき、本コードは Ultralytics YOLO などの AGPL-3.0 コンポーネントと組み合わせて配布できます。AGPL-3.0 コンポーネントを含む完全なポータブル版などの結合著作物には、ネットワーク越しの利用に関する GNU AGPL v3.0 第13条の要件が結合全体に適用されます。BioCLIP の重み（MIT）、BirdNET+ の音声重み（Apache-2.0）、第三者ライブラリ、写真、録音、フォントには、それぞれの上流ライセンスが引き続き適用されます。ポータブル版にも対応するクレジットとライセンスを同梱します。[第三者ライセンス案内](docs/sources/third-party-notices.md)
+
+研究や業務で本ソフトウェアを引用する際は、リポジトリの **Cite this repository**（[CITATION.cff](CITATION.cff)）または GitHub Releases と連携した Zenodo DOI をご利用ください。
 
 ## データセット・素材の出典と権利に関する連絡
 

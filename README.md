@@ -166,6 +166,9 @@ SomePhylloscopus/
 ├── README.md
 ├── README.en.md
 ├── README.ja.md
+├── LICENSE                      # GNU GPL v3.0 许可证全文
+├── CITATION.cff                 # 软件引用元数据（GitHub Cite 卡片）
+├── .zenodo.json                 # Zenodo 自动归档与 DOI 元数据
 ├── app/                         # 桌面界面、检测接入、柳莺复核与档案
 │   ├── gui.py                   # Tkinter 界面
 │   ├── backend.py               # 逐鸟识别与专项门控
@@ -231,11 +234,13 @@ GitHub 仓库只放源码。光 BioCLIP 2.5 单个权重就有约 **3.67 GiB**�
 | 产物与档案 | 每次鉴定生成标注图 `willow_annotated.png`、逐鸟数据 `willow_result.json` 和报告 `willow_report.html`。档案存本地 SQLite，证书从保存结果读分数与候选。[档案数据库](app/library.py) · [鉴定证书](app/certificate.py) |
 | 版本与发布 | `config/release.json` 存放当前版本与仓库地址，填完 `owner/SomePhylloscopus` 后就能检查最新正式版并提示更新。[发布配置](config/release.json) · [更新检查](app/release.py) · [发布步骤](docs/GitHub发布与版本检查.md) |
 
-## 许可
+## 许可与引用
 
-项目自有代码的发布意向为**非商业使用**，具体授权范围以正式发布时的许可文本为准。标准 MIT 允许商用和售卖软件副本；若采用非商业条款，项目会标为「公开源码」或「源码可阅」，不标为标准 MIT 或 OSI 开源许可。[MIT 原文](https://opensource.org/license/mit) · [Open Source Definition](https://opensource.org/osd)
+本项目自有源码采用 **GNU General Public License v3.0 or later（`GPL-3.0-or-later`）** 开源发布，完整条款见仓库根目录 [LICENSE](LICENSE)。[GNU GPL v3.0 官方原文](https://www.gnu.org/licenses/gpl-3.0.html) · [OSI 认证说明](https://opensource.org/license/gpl-3-0)
 
-BioCLIP 权重、Ultralytics、第三方运行库、照片、录音和字体各自遵循上游许可，不受自有代码许可意向影响。便携版保留对应的署名及许可文件。
+根据 GNU GPL v3.0 第 13 条，本项目代码可与采用 AGPL-3.0 的组件（如 Ultralytics YOLO）合法组合分发；在包含 Ultralytics 等 AGPL-3.0 组件的完整便携包或组合发行版中，组合整体同时适用 AGPL-3.0 第 13 条关于远程网络交互提供对应源码的义务。BioCLIP 权重（MIT）、BirdNET+ 音频权重（Apache-2.0）、第三方运行库、图鉴照片、离线录音和字体各自遵循其上游许可，不受自有代码许可证替换。便携版随包保留对应的署名及完整许可文件。[第三方声明](docs/sources/third-party-notices.md)
+
+如需在论文、报告或数据整理工作流中引用本软件，可使用仓库右上角 **Cite this repository**（读取 [CITATION.cff](CITATION.cff)）或关联 GitHub Release 生成的 Zenodo DOI。
 
 ## 数据集、素材来源与权利反馈
 
